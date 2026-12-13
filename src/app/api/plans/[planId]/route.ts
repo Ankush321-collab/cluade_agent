@@ -10,12 +10,14 @@ import {
   updatePlan,
   type PlanUpdateChanges,
 } from "@/services/plans";
+import { enforceRateLimit } from "@/services/rateLimit";
 
 export async function GET(
   request: Request,
   context: { params: Promise<{ planId: string }> }
 ): Promise<Response> {
   try {
+    enforceRateLimit(request, "plans:get");
     const db = getDb();
     const workspace = await authenticateWorkspace(
       db,
@@ -34,6 +36,7 @@ export async function PATCH(
   context: { params: Promise<{ planId: string }> }
 ): Promise<Response> {
   try {
+    enforceRateLimit(request, "plans:update");
     const db = getDb();
     const workspace = await authenticateWorkspace(
       db,

@@ -2,16 +2,18 @@ import { getDb } from "@/db/client";
 import type { AnswerValue } from "@/domain/statuses";
 import { UnauthorizedError } from "@/services/errors";
 import { handleApiError, readJsonBody } from "@/services/http";
+import { enforceRateLimit } from "@/services/rateLimit";
 import {
   getParticipantViewByToken,
   submitResponseByToken,
 } from "@/services/responses";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ token: string }> }
 ): Promise<Response> {
   try {
+    enforceRateLimit(request, "participant:get");
     const { token } = await context.params;
     const view = await getParticipantViewByToken(getDb(), token);
     return Response.json(view, { status: 200 });
@@ -25,6 +27,7 @@ export async function POST(
   context: { params: Promise<{ token: string }> }
 ): Promise<Response> {
   try {
+    enforceRateLimit(request, "participant:submit");
     const { token } = await context.params;
     const db = getDb();
     const body = await readJsonBody(request);

@@ -6,9 +6,11 @@ import {
   readJsonBody,
 } from "@/services/http";
 import { createPlan, listPlans, type CreatePlanInput } from "@/services/plans";
+import { enforceRateLimit } from "@/services/rateLimit";
 
 export async function GET(request: Request): Promise<Response> {
   try {
+    enforceRateLimit(request, "plans:list");
     const db = getDb();
     const workspace = await authenticateWorkspace(
       db,
@@ -23,6 +25,7 @@ export async function GET(request: Request): Promise<Response> {
 
 export async function POST(request: Request): Promise<Response> {
   try {
+    enforceRateLimit(request, "plans:create");
     const db = getDb();
     const workspace = await authenticateWorkspace(
       db,
