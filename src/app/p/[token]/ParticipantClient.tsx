@@ -117,14 +117,14 @@ export function ParticipantClient({
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-          PakkaPlan Invite for {view.viewer.name}
+      <header className="space-y-1.5 border-b border-[#e5e3dc] pb-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f5132]">
+          Personal Invite · {view.viewer.name}
         </p>
-        <h1 className="break-words text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <h1 className="break-words font-[family-name:var(--font-instrument-serif)] text-3xl leading-tight tracking-tight text-[#14171a] sm:text-4xl">
           {view.plan.title}
         </h1>
-        <p className="text-xs text-zinc-600 dark:text-zinc-400">
+        <p className="text-xs text-[#535b62]">
           Starts: {formatInTimezone(view.plan.startsAt, view.plan.timezone)} (
           {view.plan.timezone}) &middot; Closes:{" "}
           {formatInTimezone(view.plan.closesAt, view.plan.timezone)}
@@ -133,23 +133,24 @@ export function ParticipantClient({
 
       <div
         data-testid="privacy-notice"
-        className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        className="rounded-lg border border-[#e5e3dc] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#535b62]"
       >
-        Privacy: Participants see names and In/Out statuses only. Only the
-        organiser and Claude can see individual limits and conditions.
+        <strong className="font-semibold text-[#14171a]">Privacy:</strong>{" "}
+        Participants see names and In/Out statuses only. Only the organiser and
+        Claude can see individual limits and conditions.
       </div>
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+        <div className="rounded-xl border border-[#e5e3dc] bg-white p-4 shadow-2xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535b62]">
             Your status
           </p>
           <p
             data-testid="viewer-status"
-            className={`mt-1 text-xl font-semibold uppercase ${
+            className={`mt-1.5 font-mono text-2xl font-semibold uppercase ${
               view.viewer.status === "in"
-                ? "text-emerald-600 dark:text-emerald-400"
-                : "text-rose-600 dark:text-rose-400"
+                ? "text-[#0f5132]"
+                : "text-[#9f1239]"
             }`}
           >
             {view.viewer.status}
@@ -157,32 +158,32 @@ export function ParticipantClient({
           {view.viewer.reasons.length > 0 ? (
             <p
               data-testid="viewer-reasons"
-              className="mt-1 text-xs text-rose-600 dark:text-rose-400"
+              className="mt-1 text-xs font-medium text-[#9f1239]"
             >
               {view.viewer.reasons.map((r) => r.message).join("; ")}
             </p>
           ) : null}
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+        <div className="rounded-xl border border-[#e5e3dc] bg-white p-4 shadow-2xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535b62]">
             Confirmed group
           </p>
           <p
             data-testid="participant-group-size"
-            className="mt-1 text-xl font-semibold text-zinc-900 dark:text-zinc-100"
+            className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#14171a]"
           >
             {view.summary.groupSize} / {view.people.length}
           </p>
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+        <div className="rounded-xl border border-[#e5e3dc] bg-white p-4 shadow-2xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535b62]">
             Current cost per head
           </p>
           <p
             data-testid="participant-cost-per-head"
-            className="mt-1 text-xl font-semibold text-zinc-900 dark:text-zinc-100"
+            className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#0f5132]"
           >
             {safeFormatMoney(view.summary.costPerHead, view.plan.currency)}
           </p>
@@ -191,9 +192,9 @@ export function ParticipantClient({
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-zinc-200 bg-white p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950"
+        className="space-y-4 rounded-xl border border-[#e5e3dc] bg-white p-5 shadow-[0_1px_3px_rgba(20,23,26,0.05)]"
       >
-        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        <h2 className="text-base font-semibold text-[#14171a]">
           Your response
         </h2>
 
@@ -213,10 +214,10 @@ export function ParticipantClient({
                 dirtyRef.current = true;
                 setAnswer(val);
               }}
-              className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
+              className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition ${
                 answer === val
-                  ? "border-emerald-600 bg-emerald-600 text-white"
-                  : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                  ? "border-[#0f5132] bg-[#0f5132] text-white shadow-xs"
+                  : "border-[#d6d3ca] bg-[#f7f6f2] text-[#14171a] hover:bg-[#f1efe9]"
               }`}
             >
               {label}
@@ -225,12 +226,12 @@ export function ParticipantClient({
         </div>
 
         {answer === "yes_if" ? (
-          <div className="space-y-4 rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="space-y-4 rounded-lg border border-[#e5e3dc] bg-[#f7f6f2] p-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="max-cost-input"
-                  className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  className="mb-1 block text-xs font-semibold text-[#535b62]"
                 >
                   Max cost per head (minor units, {view.plan.currency})
                 </label>
@@ -245,14 +246,14 @@ export function ParticipantClient({
                     setMaxCost(e.target.value);
                   }}
                   placeholder="Optional"
-                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  className="w-full rounded-lg border border-[#d6d3ca] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#14171a] focus:border-[#0f5132] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="min-size-input"
-                  className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  className="mb-1 block text-xs font-semibold text-[#535b62]"
                 >
                   Minimum group size
                 </label>
@@ -267,26 +268,27 @@ export function ParticipantClient({
                     setMinSize(e.target.value);
                   }}
                   placeholder="Optional"
-                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  className="w-full rounded-lg border border-[#d6d3ca] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#14171a] focus:border-[#0f5132] focus:outline-none"
                 />
               </div>
             </div>
 
             {otherPeople.length > 0 ? (
               <div>
-                <p className="mb-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                <p className="mb-2 text-xs font-semibold text-[#535b62]">
                   People who must also come
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {otherPeople.map((person) => (
                     <label
                       key={person.id}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-xs text-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#d6d3ca] bg-white px-3 py-1.5 text-xs font-medium text-[#14171a] transition hover:border-[#0f5132]"
                     >
                       <input
                         type="checkbox"
                         checked={requiredIds.includes(person.id)}
                         onChange={() => toggleRequired(person.id)}
+                        className="accent-[#0f5132]"
                       />
                       <span>{person.name}</span>
                     </label>
@@ -298,14 +300,14 @@ export function ParticipantClient({
         ) : null}
 
         {savedNotice ? (
-          <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+          <p className="rounded-lg border border-[#bfe0cc] bg-[#eaf4ee] px-3 py-2 text-sm font-medium text-[#0f5132]">
             {savedNotice}
           </p>
         ) : null}
         {error ? (
           <p
             role="alert"
-            className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+            className="rounded-lg border border-[#fecdd3] bg-[#fff1f2] px-3 py-2 text-sm font-medium text-[#9f1239]"
           >
             {error}
           </p>
@@ -315,31 +317,31 @@ export function ParticipantClient({
           type="submit"
           disabled={saving}
           data-testid="submit-response-btn"
-          className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50 sm:w-auto dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="w-full rounded-lg bg-[#14171a] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2a2f35] disabled:opacity-50 sm:w-auto"
         >
           {saving ? "Saving..." : "Save response"}
         </button>
       </form>
 
-      <section className="space-y-2 rounded-xl border border-zinc-200 bg-white p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950">
-        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+      <section className="space-y-3 rounded-xl border border-[#e5e3dc] bg-white p-5 shadow-2xs">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#535b62]">
           Who is in right now
         </h2>
-        <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
+        <ul className="divide-y divide-[#f1efe9]">
           {view.people.map((person) => (
             <li
               key={person.id}
               data-testid={`participant-row-${person.name}`}
-              className="flex items-center justify-between gap-2 py-2"
+              className="flex items-center justify-between gap-2 py-2.5"
             >
-              <span className="min-w-0 break-words text-sm text-zinc-900 dark:text-zinc-100">
+              <span className="min-w-0 break-words text-sm font-medium text-[#14171a]">
                 {person.name}
               </span>
               <span
-                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
+                className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
                   person.status === "in"
-                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                    : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+                    ? "border-[#bfe0cc] bg-[#eaf4ee] text-[#0f5132]"
+                    : "border-[#fecdd3] bg-[#fff1f2] text-[#9f1239]"
                 }`}
               >
                 {person.status}

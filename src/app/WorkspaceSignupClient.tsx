@@ -49,18 +49,22 @@ export function WorkspaceSignupClient({
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-5">
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950"
+        className="space-y-4 rounded-xl border border-[#e5e3dc] bg-white p-5 shadow-[0_1px_3px_rgba(20,23,26,0.05)] sm:p-6"
       >
         <div>
           <label
             htmlFor="workspace-name"
-            className="mb-1.5 block text-sm font-medium text-zinc-900 dark:text-zinc-100"
+            className="mb-1.5 block text-sm font-semibold text-[#14171a]"
           >
             Create a workspace
           </label>
+          <p className="mb-3 text-xs text-[#535b62]">
+            Generates a private organiser dashboard and a Claude MCP endpoint
+            for your group.
+          </p>
           <input
             id="workspace-name"
             name="name"
@@ -69,15 +73,15 @@ export function WorkspaceSignupClient({
             maxLength={maxTextLength}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Your group or organiser name"
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            placeholder="e.g. Goa Weekend Crew or Thursday Turf"
+            className="w-full rounded-lg border border-[#d6d3ca] bg-white px-3.5 py-2.5 text-sm text-[#14171a] placeholder:text-[#8b939b] focus:border-[#0f5132] focus:ring-2 focus:ring-[#0f5132]/15 focus:outline-none"
           />
         </div>
 
         {error ? (
           <p
             role="alert"
-            className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+            className="rounded-lg border border-[#fecdd3] bg-[#fff1f2] px-3 py-2 text-sm text-[#9f1239]"
           >
             {error}
           </p>
@@ -86,7 +90,7 @@ export function WorkspaceSignupClient({
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="w-full rounded-lg bg-[#0f5132] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0b3d26] disabled:opacity-50"
         >
           {submitting ? "Creating workspace..." : "Create workspace"}
         </button>
@@ -95,40 +99,47 @@ export function WorkspaceSignupClient({
       {created ? (
         <section
           data-testid="workspace-created"
-          className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/50 p-5 dark:border-emerald-900 dark:bg-emerald-950/20"
+          className="space-y-4 rounded-xl border border-[#bfe0cc] bg-white p-5 shadow-[0_2px_8px_rgba(15,81,50,0.06)] sm:p-6"
         >
-          <div className="space-y-1">
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-              Workspace ready: {created.workspace.name}
-            </h2>
-            <p className="text-sm text-zinc-700 dark:text-zinc-300">
-              Save both links now — this token is shown only once and is not
-              recoverable later.
-            </p>
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#e5e3dc] pb-3">
+            <div>
+              <span className="inline-flex items-center rounded-full border border-[#bfe0cc] bg-[#eaf4ee] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#0f5132]">
+                Shown once
+              </span>
+              <h2 className="mt-2 text-lg font-semibold text-[#14171a]">
+                Workspace ready: {created.workspace.name}
+              </h2>
+              <p className="mt-0.5 text-xs text-[#535b62]">
+                Copy both links now — PakkaPlan stores only a SHA-256 hash and
+                cannot show this token again.
+              </p>
+            </div>
           </div>
 
-          <CopyField
-            label="Organiser Dashboard URL"
-            value={created.dashboardUrl}
-            testId="dashboard-url"
-          />
-          <CopyField
-            label="Claude MCP Connector URL"
-            value={created.mcpUrl}
-            testId="mcp-url"
-          />
+          <div className="space-y-3">
+            <CopyField
+              label="Organiser Dashboard URL"
+              value={created.dashboardUrl}
+              testId="dashboard-url"
+            />
+            <CopyField
+              label="Claude MCP Connector URL"
+              value={created.mcpUrl}
+              testId="mcp-url"
+            />
+          </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <a
               href={created.dashboardUrl}
               data-testid="open-dashboard-link"
-              className="inline-flex items-center justify-center rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex items-center justify-center rounded-lg bg-[#14171a] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2a2f35]"
             >
-              Open Dashboard
+              Open Dashboard &rarr;
             </a>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">
-              Demo auth note: the secret token in the MCP URL is a demo
-              shortcut; production accounts would use OAuth.
+            <p className="text-[11px] text-[#767e86]">
+              Demo auth note: the URL token is a demo shortcut; production
+              accounts would use OAuth.
             </p>
           </div>
         </section>

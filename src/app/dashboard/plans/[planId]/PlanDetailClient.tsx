@@ -157,26 +157,33 @@ export function PlanDetailClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#e5e3dc] pb-5">
+        <div className="min-w-0 space-y-1.5">
           <Link
             href={`/dashboard?token=${encodeURIComponent(token)}`}
-            className="text-xs font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+            className="inline-flex items-center text-xs font-semibold text-[#0f5132] hover:underline"
           >
             &larr; All plans
           </Link>
           <h1
             data-testid="plan-heading"
-            className="mt-1 break-words text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
+            className="break-words font-[family-name:var(--font-instrument-serif)] text-3xl leading-tight tracking-tight text-[#14171a] sm:text-4xl"
           >
             {data.plan.title}
           </h1>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400">
-            Starts: {formatInTimezone(data.plan.startsAt, data.plan.timezone)} (
-            {data.plan.timezone}) &middot; Closes:{" "}
-            {formatInTimezone(data.plan.closesAt, data.plan.timezone)} &middot;
-            v{data.plan.version}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#535b62]">
+            <span>
+              Starts: {formatInTimezone(data.plan.startsAt, data.plan.timezone)} (
+              {data.plan.timezone})
+            </span>
+            <span>&middot;</span>
+            <span>
+              Closes: {formatInTimezone(data.plan.closesAt, data.plan.timezone)}
+            </span>
+            <span className="rounded border border-[#e5e3dc] bg-white px-1.5 py-0.5 font-mono text-[11px] text-[#535b62]">
+              v{data.plan.version}
+            </span>
+          </div>
         </div>
 
         <button
@@ -184,54 +191,54 @@ export function PlanDetailClient({
           onClick={handlePublish}
           disabled={busy}
           data-testid="publish-plan-btn"
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="shrink-0 rounded-lg bg-[#0f5132] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0b3d26] disabled:opacity-50"
         >
           {data.plan.published ? "Published (refresh links)" : "Publish plan"}
         </button>
       </div>
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+        <div className="rounded-xl border border-[#e5e3dc] bg-white p-4 shadow-2xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535b62]">
             Confirmed group
           </p>
           <p
             data-testid="group-size"
-            className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
+            className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#14171a]"
           >
             {data.groupSize} / {data.people.length}
           </p>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+        <div className="rounded-xl border border-[#e5e3dc] bg-white p-4 shadow-2xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535b62]">
             Cost per head
           </p>
           <p
             data-testid="cost-per-head"
-            className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
+            className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#0f5132]"
           >
             {safeFormatMoney(data.costPerHead, data.plan.currency)}
           </p>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+        <div className="rounded-xl border border-[#e5e3dc] bg-white p-4 shadow-2xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#535b62]">
             Total for group
           </p>
-          <p className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#14171a]">
             {safeFormatMoney(data.totalCostForGroup, data.plan.currency)}
           </p>
         </div>
       </section>
 
       {message ? (
-        <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+        <p className="rounded-lg border border-[#bfe0cc] bg-[#eaf4ee] px-3.5 py-2.5 text-sm font-medium text-[#0f5132]">
           {message}
         </p>
       ) : null}
       {error ? (
         <p
           role="alert"
-          className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+          className="rounded-lg border border-[#fecdd3] bg-[#fff1f2] px-3.5 py-2.5 text-sm font-medium text-[#9f1239]"
         >
           {error}
         </p>
@@ -239,16 +246,22 @@ export function PlanDetailClient({
 
       <form
         onSubmit={handleSavePlan}
-        className="space-y-4 rounded-xl border border-zinc-200 bg-white p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950"
+        className="space-y-5 rounded-xl border border-[#e5e3dc] bg-white p-5 shadow-[0_1px_3px_rgba(20,23,26,0.05)]"
       >
-        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-          Edit plan &amp; names
-        </h2>
+        <div className="flex items-center justify-between border-b border-[#f1efe9] pb-3">
+          <h2 className="text-base font-semibold text-[#14171a]">
+            Edit plan &amp; names
+          </h2>
+          <span className="text-xs text-[#767e86]">
+            Optimistic lock protected
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="sm:col-span-3">
             <label
               htmlFor="edit-title"
-              className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="mb-1 block text-xs font-semibold text-[#535b62]"
             >
               Title
             </label>
@@ -259,14 +272,14 @@ export function PlanDetailClient({
               maxLength={maxTextLength}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-lg border border-[#d6d3ca] bg-white px-3 py-2 text-sm text-[#14171a] focus:border-[#0f5132] focus:ring-2 focus:ring-[#0f5132]/15 focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="edit-shared-cost"
-              className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="mb-1 block text-xs font-semibold text-[#535b62]"
             >
               Shared cost (minor units)
             </label>
@@ -278,14 +291,14 @@ export function PlanDetailClient({
               required
               value={sharedCost}
               onChange={(e) => setSharedCost(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-lg border border-[#d6d3ca] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#14171a] focus:border-[#0f5132] focus:ring-2 focus:ring-[#0f5132]/15 focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="edit-fixed-cost"
-              className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="mb-1 block text-xs font-semibold text-[#535b62]"
             >
               Fixed cost per person (minor units)
             </label>
@@ -297,7 +310,7 @@ export function PlanDetailClient({
               required
               value={fixedCost}
               onChange={(e) => setFixedCost(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-lg border border-[#d6d3ca] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#14171a] focus:border-[#0f5132] focus:ring-2 focus:ring-[#0f5132]/15 focus:outline-none"
             />
           </div>
 
@@ -306,7 +319,7 @@ export function PlanDetailClient({
               type="submit"
               disabled={busy}
               data-testid="save-plan-btn"
-              className="w-full rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="w-full rounded-lg bg-[#14171a] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2a2f35] disabled:opacity-50"
             >
               Save changes
             </button>
@@ -314,18 +327,18 @@ export function PlanDetailClient({
         </div>
 
         <div className="space-y-3 pt-2">
-          <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#535b62]">
             People &amp; conditions (organiser view)
           </h3>
           {data.people.length === 0 ? (
-            <p className="text-sm text-zinc-500">No people invited yet.</p>
+            <p className="text-sm text-[#767e86]">No people invited yet.</p>
           ) : (
             <div className="space-y-2.5">
               {data.people.map((person) => (
                 <div
                   key={person.id}
                   data-testid={`person-row-${person.id}`}
-                  className="rounded-lg border border-zinc-200 p-3 dark:border-zinc-800"
+                  className="rounded-lg border border-[#e5e3dc] bg-[#f7f6f2]/60 p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="min-w-0 flex-1">
@@ -340,16 +353,16 @@ export function PlanDetailClient({
                             [person.id]: e.target.value,
                           }))
                         }
-                        className="w-full rounded border border-zinc-300 bg-white px-2.5 py-1 text-sm font-medium text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="w-full rounded-md border border-[#d6d3ca] bg-white px-2.5 py-1.5 text-sm font-semibold text-[#14171a] focus:border-[#0f5132] focus:outline-none"
                       />
                     </div>
                     <div className="flex items-center gap-2">
                       <span
                         data-testid={`person-status-${person.id}`}
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
                           person.status === "in"
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
-                            : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+                            ? "border-[#bfe0cc] bg-[#eaf4ee] text-[#0f5132]"
+                            : "border-[#fecdd3] bg-[#fff1f2] text-[#9f1239]"
                         }`}
                       >
                         {person.status}
@@ -360,44 +373,59 @@ export function PlanDetailClient({
                           handleRemovePerson(person.id, person.name)
                         }
                         disabled={busy}
-                        className="rounded border border-zinc-300 px-2 py-1 text-xs text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                        className="rounded-md border border-[#d6d3ca] bg-white px-2.5 py-1 text-xs font-medium text-[#535b62] transition hover:bg-[#f1efe9] hover:text-[#14171a]"
                       >
                         Remove
                       </button>
                     </div>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
-                    <span>Answer: {person.answer}</span>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
+                    <span className="rounded-md border border-[#e5e3dc] bg-white px-2 py-0.5 text-[#535b62]">
+                      Answer:{" "}
+                      <strong className="font-medium text-[#14171a]">
+                        {person.answer}
+                      </strong>
+                    </span>
                     {person.maxCost !== null ? (
-                      <span>
-                        Max cost:{" "}
-                        {safeFormatMoney(person.maxCost, data.plan.currency)}
+                      <span className="rounded-md border border-[#e5e3dc] bg-white px-2 py-0.5 text-[#535b62]">
+                        Max:{" "}
+                        <strong className="font-mono tabular-nums text-[#14171a]">
+                          {safeFormatMoney(person.maxCost, data.plan.currency)}
+                        </strong>
                       </span>
                     ) : null}
                     {person.minSize !== null ? (
-                      <span>Min size: {person.minSize}</span>
+                      <span className="rounded-md border border-[#e5e3dc] bg-white px-2 py-0.5 text-[#535b62]">
+                        Min size:{" "}
+                        <strong className="font-mono text-[#14171a]">
+                          {person.minSize}
+                        </strong>
+                      </span>
                     ) : null}
                     {person.requiredPersonNames.length > 0 ? (
-                      <span>
-                        Requires: {person.requiredPersonNames.join(", ")}
+                      <span className="rounded-md border border-[#e5e3dc] bg-white px-2 py-0.5 text-[#535b62]">
+                        Requires:{" "}
+                        <strong className="font-medium text-[#14171a]">
+                          {person.requiredPersonNames.join(", ")}
+                        </strong>
                       </span>
                     ) : null}
                   </div>
 
                   {person.reasons.length > 0 ? (
-                    <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+                    <p className="mt-2 text-xs font-medium text-[#9f1239]">
                       {person.reasons.map((r) => r.message).join("; ")}
                     </p>
                   ) : null}
 
                   {person.linkUrl ? (
-                    <p className="mt-2 break-all font-mono text-xs text-emerald-700 dark:text-emerald-300">
-                      Link:{" "}
+                    <p className="mt-2 break-all font-mono text-xs text-[#0f5132]">
+                      Invite:{" "}
                       <a
                         href={person.linkUrl}
                         data-testid={`person-link-${person.name}`}
-                        className="underline"
+                        className="underline decoration-[#0f5132]/40 underline-offset-2 hover:decoration-[#0f5132]"
                       >
                         {person.linkUrl}
                       </a>
@@ -412,12 +440,12 @@ export function PlanDetailClient({
 
       <form
         onSubmit={handleAddPerson}
-        className="flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950"
+        className="flex flex-wrap items-end gap-3 rounded-xl border border-[#e5e3dc] bg-white p-4 shadow-2xs"
       >
         <div className="min-w-0 flex-1">
           <label
             htmlFor="add-person-name"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-semibold text-[#535b62]"
           >
             Add person
           </label>
@@ -428,15 +456,15 @@ export function PlanDetailClient({
             value={newPersonName}
             onChange={(e) => setNewPersonName(e.target.value)}
             placeholder="Guest name"
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            className="w-full rounded-lg border border-[#d6d3ca] bg-white px-3 py-2 text-sm text-[#14171a] placeholder:text-[#8b939b] focus:border-[#0f5132] focus:outline-none"
           />
         </div>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="rounded-lg bg-[#0f5132] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0b3d26] disabled:opacity-50"
         >
-          Add
+          Add guest
         </button>
       </form>
     </div>

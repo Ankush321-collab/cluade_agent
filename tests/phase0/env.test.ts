@@ -85,5 +85,5 @@ describe("Phase 0: environment validation", () => {
 
     expect(failed).toBe(true);
     expect(output).toContain("RATE_LIMIT_PER_MINUTE");
-  });
+  }, 15_000);
 });

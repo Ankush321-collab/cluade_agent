@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
+import { AppHeader } from "@/components/AppHeader";
 import { getEnv } from "@/config/env";
 import { getDb } from "@/db/client";
 import { authenticateWorkspace } from "@/services/auth";
@@ -29,17 +30,20 @@ async function DashboardContent({
     return (
       <section
         data-testid="access-refused"
-        className="mx-auto max-w-md space-y-3 rounded-xl border border-rose-200 bg-rose-50/70 p-6 text-center dark:border-rose-900 dark:bg-rose-950/30"
+        className="mx-auto mt-8 max-w-md space-y-3 rounded-xl border border-[#fecdd3] bg-white p-6 text-center shadow-xs"
       >
-        <h1 className="text-lg font-semibold text-rose-800 dark:text-rose-200">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#9f1239]">
+          Unauthorized
+        </p>
+        <h1 className="text-lg font-semibold text-[#14171a]">
           Access refused
         </h1>
-        <p className="text-sm text-rose-700 dark:text-rose-300">
+        <p className="text-sm text-[#535b62]">
           A valid organiser dashboard URL with workspace token is required.
         </p>
         <Link
           href="/"
-          className="inline-block rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
+          className="inline-block rounded-lg bg-[#14171a] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2a2f35]"
         >
           Create a workspace
         </Link>
@@ -66,14 +70,17 @@ export default function DashboardPage({
   searchParams: Promise<{ token?: string }>;
 }) {
   return (
-    <main className="mx-auto min-h-screen w-full max-w-4xl overflow-x-hidden px-4 py-8 sm:px-6">
-      <Suspense
-        fallback={
-          <div className="h-64 animate-pulse rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900" />
-        }
-      >
-        <DashboardContent searchParams={searchParams} />
-      </Suspense>
-    </main>
+    <div className="min-h-screen bg-[#f7f6f2] text-[#14171a]">
+      <AppHeader badge="Organiser Dashboard" />
+      <main className="mx-auto w-full max-w-4xl overflow-x-hidden px-4 py-8 sm:px-6">
+        <Suspense
+          fallback={
+            <div className="h-64 animate-pulse rounded-xl border border-[#e5e3dc] bg-white" />
+          }
+        >
+          <DashboardContent searchParams={searchParams} />
+        </Suspense>
+      </main>
+    </div>
   );
 }
