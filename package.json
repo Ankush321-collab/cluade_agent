@@ -14,11 +14,13 @@
     "test:phase2": "vitest run tests/phase2",
     "test:phase3": "vitest run tests/phase3",
     "test:phase4": "vitest run tests/phase4",
+    "test:phase5": "vitest run tests/phase5",
     "gate:0": "npm run lint && npm run typecheck && npm run build && npm run test:phase0",
     "gate:1": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1",
     "gate:2": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2",
     "gate:3": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2 tests/phase3",
-    "gate:4": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2 tests/phase3 tests/phase4"
+    "gate:4": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2 tests/phase3 tests/phase4",
+    "gate:5": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2 tests/phase3 tests/phase4 tests/phase5"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.5.0",
