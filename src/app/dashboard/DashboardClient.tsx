@@ -145,7 +145,7 @@ export function DashboardClient({
                 htmlFor="plan-starts"
                 className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
               >
-                Event start (UTC)
+                Event start (local time &rarr; UTC)
               </label>
               <input
                 id="plan-starts"
@@ -162,7 +162,7 @@ export function DashboardClient({
                 htmlFor="plan-closes"
                 className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
               >
-                Responses close at (UTC)
+                Responses close at (local time &rarr; UTC)
               </label>
               <input
                 id="plan-closes"
