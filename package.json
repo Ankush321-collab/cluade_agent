@@ -13,10 +13,12 @@
     "test:phase1": "vitest run tests/phase1",
     "test:phase2": "vitest run tests/phase2",
     "test:phase3": "vitest run tests/phase3",
+    "test:phase4": "vitest run tests/phase4",
     "gate:0": "npm run lint && npm run typecheck && npm run build && npm run test:phase0",
     "gate:1": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1",
     "gate:2": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2",
-    "gate:3": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2 tests/phase3"
+    "gate:3": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2 tests/phase3",
+    "gate:4": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1 tests/phase2 tests/phase3 tests/phase4"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.5.0",
@@ -30,6 +32,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
