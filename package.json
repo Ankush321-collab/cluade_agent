@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
     "test:phase0": "vitest run tests/phase0",
-    "gate:0": "npm run lint && npm run typecheck && npm run build && npm run test:phase0"
+    "test:phase1": "vitest run tests/phase1",
+    "gate:0": "npm run lint && npm run typecheck && npm run build && npm run test:phase0",
+    "gate:1": "npm run lint && npm run typecheck && npm run build && vitest run tests/phase0 tests/phase1"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.5.0",
