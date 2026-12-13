@@ -6,3 +6,60 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  tokenHash String   @unique @map("token_hash")
+  createdAt DateTime @default(now()) @map("created_at")
+  plans     Plan[]
+
+  @@map("workspace")
+}
+
+model Plan {
+  id          String   @id @default(cuid())
+  workspaceId String   @map("workspace_id")
+  title       String
+  startsAt    DateTime @map("starts_at")
+  timezone    String
+  currency    String
+  sharedCost  Int      @map("shared_cost")
+  fixedCost   Int      @map("fixed_cost")
+  closesAt    DateTime @map("closes_at")
+  version     Int      @default(1)
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  people    Person[]
+
+  @@index([workspaceId])
+  @@map("plan")
+}
+
+model Person {
+  id        String    @id @default(cuid())
+  planId    String    @map("plan_id")
+  name      String
+  linkToken String    @unique @map("link_token")
+  plan      Plan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  response  Response?
+
+  @@index([planId])
+  @@map("person")
+}
+
+model Response {
+  personId          String   @id @map("person_id")
+  answer            String
+  maxCost           Int?     @map("max_cost")
+  minSize           Int?     @map("min_size")
+  requiredPersonIds String[] @default([]) @map("required_person_ids")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@map("response")
+}
