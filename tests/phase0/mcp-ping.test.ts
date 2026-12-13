@@ -1,6 +1,18 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { getEnv } from "@/config/env";
-import { POST as mcpPost } from "@/app/api/mcp/[token]/route";
+import { handleMcpHttpRequest } from "@/services/mcp";
+import { createTestDbClient, makeWorkspace, TestTracker } from "../factories";
+
+const db = createTestDbClient();
+const tracker = new TestTracker();
+
+afterEach(async () => {
+  await tracker.cleanup(db);
+});
+
+afterAll(async () => {
+  await db.$disconnect();
+});
 
 async function parseMcpResponse(response: Response): Promise<unknown> {
   const contentType = response.headers.get("content-type") ?? "";
@@ -11,18 +23,14 @@ async function parseMcpResponse(response: Response): Promise<unknown> {
       .filter((line) => line.startsWith("data:"))
       .map((line) => line.slice(5).trim())
       .filter(Boolean);
-    const lastPayload = dataLines[dataLines.length - 1];
-    return JSON.parse(lastPayload);
+    return JSON.parse(dataLines[dataLines.length - 1]);
   }
   return JSON.parse(text);
 }
 
-async function sendMcpRpc(payload: unknown): Promise<{
-  status: number;
-  body: Record<string, unknown>;
-}> {
+async function sendMcpRpc(token: string, payload: unknown) {
   const { APP_BASE_URL } = getEnv();
-  const request = new Request(`${APP_BASE_URL}/api/mcp/phase0-test`, {
+  const request = new Request(`${APP_BASE_URL}/api/mcp/${token}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -31,17 +39,16 @@ async function sendMcpRpc(payload: unknown): Promise<{
     body: JSON.stringify(payload),
   });
 
-  const response = await mcpPost(request, {
-    params: Promise.resolve({ token: "phase0-test" }),
-  });
-
+  const response = await handleMcpHttpRequest(request, token, db);
   const body = (await parseMcpResponse(response)) as Record<string, unknown>;
   return { status: response.status, body };
 }
 
-describe("Phase 0: MCP ping endpoint", () => {
-  it("lists and calls the temporary ping tool via Streamable HTTP", async () => {
-    const initRes = await sendMcpRpc({
+describe("Phase 0: Streamable HTTP MCP connectivity", () => {
+  it("completes initialize, tools/list, and a basic tool call", async () => {
+    const ws = await makeWorkspace(db, tracker, "Phase 0 Smoke");
+
+    const initRes = await sendMcpRpc(ws.rawToken, {
       jsonrpc: "2.0",
       id: 1,
       method: "initialize",
@@ -54,7 +61,7 @@ describe("Phase 0: MCP ping endpoint", () => {
     expect(initRes.status).toBe(200);
     expect(initRes.body.error).toBeUndefined();
 
-    const listRes = await sendMcpRpc({
+    const listRes = await sendMcpRpc(ws.rawToken, {
       jsonrpc: "2.0",
       id: 2,
       method: "tools/list",
@@ -64,21 +71,18 @@ describe("Phase 0: MCP ping endpoint", () => {
     const toolsResult = listRes.body.result as {
       tools: Array<{ name: string }>;
     };
-    expect(toolsResult.tools.some((tool) => tool.name === "ping")).toBe(true);
+    expect(toolsResult.tools.length).toBeGreaterThan(0);
 
-    const callRes = await sendMcpRpc({
+    const callRes = await sendMcpRpc(ws.rawToken, {
       jsonrpc: "2.0",
       id: 3,
       method: "tools/call",
-      params: {
-        name: "ping",
-        arguments: { message: "hello-pakkaplan" },
-      },
+      params: { name: "list_plans", arguments: {} },
     });
     expect(callRes.status).toBe(200);
     const callResult = callRes.body.result as {
       content: Array<{ type: string; text: string }>;
     };
-    expect(callResult.content[0]?.text).toContain("pong: hello-pakkaplan");
+    expect(callResult.content[0]?.text).toContain("Phase 0 Smoke");
   });
 });
